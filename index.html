@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Download CapCut - The all-in-one AI video editor. Create stunning 4K videos with auto captions, chroma key, stock footage, and trending effects for TikTok & Instagram.">
+    <meta name="keywords" content="CapCut Download, Video Editor, AI Editing, CapCut APK, Video Effects, 4K Export, Chroma Key, Video Templates">
+    <meta name="author" content="CapCut Official Fan Page">
+    <title>Download CapCut - Ultimate AI Video Editor & Effects</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --bg-dark: #050505;
+            --bg-purple: #120a21; /* Deep Purple */
+            --accent-purple: #7c3aed;
+            --neon-green: #00ff9d;
+            --text-white: #ffffff;
+            --text-gray: #d1d5db;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.1);
+            --font-main: 'Inter', sans-serif;
+            --font-head: 'Poppins', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(160deg, var(--bg-dark) 0%, #1a0529 50%, var(--bg-dark) 100%);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- BACKGROUND PARTICLES --- */
+        #canvas-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, #fff, var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+
+        /* --- HEADER --- */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img { height: 35px; width: auto; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px; /* Offset fixed header */
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero-logo-lg {
+            width: 140px;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 157, 0.2));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-family: var(--font-head);
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--neon-green);
+            color: #000;
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 18px 48px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(0, 255, 157, 0.4);
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 45px rgba(0, 255, 157, 0.6);
+            background: #33ffb5;
+        }
+
+        .btn-download:active { transform: scale(0.98); }
+
+        /* --- FEATURES GRID --- */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card-img-box {
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            background: #111;
+        }
+
+        .card-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover .card-img-box img { transform: scale(1.1); }
+
+        .card-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+
+        .card-title {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            color: var(--neon-green);
+            margin-bottom: 12px;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        /* --- SECTION TITLES --- */
+        .section-header { margin-bottom: 20px; }
+        .section-header h2 {
+            font-family: var(--font-head);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .section-header p {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+
+        .modal-box {
+            background: #1a1025;
+            border: 1px solid var(--glass-border);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            transform: scale(0.9);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        .modal-overlay.active .modal-box { transform: scale(1); }
+
+        .close-modal {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: none; border: none;
+            color: var(--text-gray);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .close-modal:hover { color: #fff; }
+
+        .brand-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .brand-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-btn:hover {
+            background: var(--neon-green);
+            color: #000;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.3);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000;
+            padding: 50px 0 20px;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 50px;
+            text-align: center;
+        }
+        .footer-links { margin-bottom: 20px; }
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--neon-green); }
+        .copyright { color: #555; font-size: 0.8rem; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero-logo-lg { width: 100px; }
+            .section-header h2 { font-size: 2rem; }
+            .grid-layout { grid-template-columns: 1fr; }
+            .brand-grid { grid-template-columns: 1fr; }
+            .modal-box { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas Background -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container nav-content">
+            <!-- UPDATED: Reliable Wikimedia URL -->
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtQeXOF2aAh810f0GFqen4WiAEM8r2tNyl-s0UIvqER4jgzgZSb9k45rUZRUTCihUGCjycxNfocS5d1ilqGRJefZKYZhrS415OV4XtcjxaVAXgncrcmQkb-clPUlfUDJheP9ZpfFs1djjFxnipxfaj88YVsdQfVwRj0nUn2CHRgwMqJzZX8017je6SAfpg/s320/1000495091.png" alt="CapCut Logo" class="logo-img">
+            <a href="#" class="btn-download" style="padding: 10px 25px; font-size: 1rem;" id="navDownload">Download</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <!-- UPDATED: Reliable Wikimedia URL -->
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgWr8HaewIQzZ6-oPzNn9VIEsWjrkOzJV6_0UsX79DVrvjpF6ba6iY5X7K6sD58KYwHh33xPFVdnc3_sbYmwara-QFM-5LtsAwKDqg7mpUDy0yFhJobxCRjQyvQ9K2APprz84hI0JdHVAvRQwaHzp5OqrSOVI8uUXjIDhCwlhW0X177WBa59gbGaWIWVLTk" alt="CapCut Logo" class="hero-logo-lg">
+                <h1>Capcut pro Apk<span class="text-gradient"> v-23.1.0</span></h1>
+                <p>
+                    CapCut is the ultimate free video editor and all-in-one video making app that helps you create incredible videos. Browse thousands of templates, use advanced AI tools for auto-captions and background removal, and export in stunning 4K resolution.
+                </p>
+                <button class="btn-download" id="mainDownload">
+                    <span>Download Now</span>
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Features Section: Editing Tools -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>Professional <span class="text-gradient">Editing Tools</span></h2>
+                    <p>Everything you need to create cinematic content right in your pocket.</p>
+                </div>
+                
+                <div class="grid-layout">
+                    <!-- Card 1: AI Captions -->
+                    <div class="card fade-in-up">
+                        <div class="card-img-box">
+                            <!-- UPDATED: Official Static Asset -->
+                            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjqwXfakyqq0bAyO3S-Tkd93FhhcjSmKHX-0K4dAl6kTd9K-F4WXzBHBALTzg0GiVp8CfSqq8xXm6Dgq30pBaUKpFaTS49GK1O_l9tBm2AcBnl729KfVFHwoCSDtXGaiL_37uw1mFFrqwU8TfxiOWmNhtOdyhHQ9m-CtSff-mIPAomcklbqFNoNFGbEsRRL/s320/1000503348.jpg" alt="AI Auto Captions" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">AI Auto Captions</h3>
+                            <p class="card-desc">Automatically generate subtitles from speech with 95% accuracy. Supports multiple languages and trendy text animations to keep viewers engaged.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Keyframe Animation -->
+                    <div class="card fade-in-up">
+                        <div class="card-img-box">
+                            <!-- UPDATED: Official Static Asset -->
+                            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAIEsk3QpGxb031tUapyd15x8dQgouG_B_X5BTqBup4PU0JxrAti2dHB4O6hZQYPr_d_oqQsFSigf_wOYX5Z3jOVEY9midkbDJ1QiGk-g4bFdpFcmsWgP7l_-R17pyOE1omZXGv7IQES4LF5jWXD5qAp3snFO70uACsYAgYloLWwaC-27Ri6ofb2F0e-Jo/s320/1000503349.png" alt="Keyframe Animation" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Keyframe Animation</h3>
+                            <p class="card-desc">Add smooth, professional movements to text, stickers, and overlays. Curve speed adjustments for organic motion effects.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Chroma Key -->
+                    <div class="card fade-in-up">
+                        <div class="card-img-box">
+                            <!-- UPDATED: Official Static Asset -->
+                            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipb8hhyphenhyphen81SOSuxucvT6ROFicpEpGpLcYH1ByhIPV8T4D8g3xXyx1AtRh_yRPYM86IFrsidLPx6iAoxVB3MqqdROMrpU7QdTq8mTqdxR3RRSW9i4gtfZgbx6n-kWygIimwjs5X4xp9U_NzFxed7D_L_H_iozANV-ckvSHuepnMZAfYw4xtQDbgiHToMojKQ/s320/1000503351.jpg" alt="Chroma Key & Cutout" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Chroma Key & Cutout</h3>
+                            <p class="card-desc">Remove video backgrounds instantly with AI or use Green Screen (Chroma Key) for professional compositing.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Background Remover -->
+                    <div class="card fade-in-up">
+                        <div class="card-img-box">
+                            <!-- UPDATED: Official Static Asset -->
+                            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhr-SEroSiyffivmjdL2ejJ2JheTczUsXl9UsKd1hEBdnnzf-De6ZXsa6wv_ST76F77ueWW2pe2AZ9cZ0vnukR8aSySQFUvcIuBbYN8KyMV6niFVo5cmoefrKmpmkr07hRaxxeqKG4jqghsa4cxMZ9CrOB3U7JMKDhoKMvyAHfRTJuSwxMUz4nMLWQ36hcf" alt="AI Background Remover" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">AI Background Remover</h3>
+                            <p class="card-desc">One-tap removal of backgrounds from photos and videos. Replace them with stock videos or colors effortlessly.</p>
+                        </div>
+                    </div>
+
+                     <!-- Card 5: Cloud Sync -->
+                     <div class="card fade-in-up">
+                        <div class="card-img-box">
+                            <!-- UPDATED: Official Static Asset -->
+                            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEj1yHFsrmVRxS-q2Iapi5l8gj54oDF3Ty8g8-HdrLtJNCYI-YqyhargXOdY4X_b5OGTbK_JCYeI-SlPzpxJ_gcpgKlMGwn-EpK0hMSlpZnHrUpxKXtJADn6L10lr3irgRNgSIMCZ0_YCv4tNaU_Yw9xNYR_8cBa1km1LX295J7eY_1ZUxsq0qqFO7mBwHSq" alt="Cloud Space Sync" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Cloud Space Sync</h3>
+                            <p class="card-desc">Save your projects to the cloud. Start editing on your phone and finish on your tablet or desktop seamlessly.</p>
+                        </div>
+                    </div>
+
+                     <!-- Card 6: TikTok Integration -->
+                     <div class="card fade-in-up">
+                        <div class="card-img-box">
+                            <!-- UPDATED: Official Static Asset -->
+                            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEi7iApwFvI0-AkBRWw_vdgpKEdGRWL8VwrqzN4fsVVHKa82aheMBHyku3h9FFmLnDaVl8pNNAnnuPdPYZBWUPJOG9yGEGTXuuSABBT0NWabyhf4cXGNeENnBjMDlrMFMFJe0fnk3VkkrOPWVMCCBCR7W64j7A45rcUHM9qP6YJF2s3ZgICJRLsBH-eQZOir" alt="TikTok Integration" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">TikTok Integration</h3>
+                            <p class="card-desc">Directly export videos to TikTok without watermarks. Use the "Templates" feature to remix viral clips instantly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Effects & Filters Section -->
+        <section class="section-padding" style="background: rgba(0,0,0,0.2);">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2>Effects, Filters & <span class="text-gradient">Assets</span></h2>
+                    <p>Massive libraries of royalty-free music, trending effects, and stickers.</p>
+                </div>
+
+                <div class="grid-layout">
+                    <!-- Card: Trending Effects -->
+                    <div class="card fade-in-up">
+                        <div class="card-img-box">
+                            <!-- UPDATED: Official Static Asset -->
+                            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjYVa2P5eFQRnk3a58GP3P-V27l9qf7J38OLtDmtMiSYivixgbkT-DoGO1jLBsgZqWEGyi9FZq22975ikNLSTESPP_ypzeb-Sn79q--fF4Kp5UdbKXUnpFI6E1ZOsdgIVTjYhzHEKeTqzn6EiM_HcdWcKWpfBTIruk60JpfsEI9WaxUEYnLcUZUUa5pB6vg" alt="Trending Effects" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Trending Effects</h3>
+                            <p class="card-desc">Access a daily updated library of viral effects including 3D Zoom, Glitch, Neon, and Retro styles.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card: Stock Footage -->
+                    <div class="card fade-in-up">
+                        <div class="card-img-box">
+                            <!-- UPDATED: Official Static Asset -->
+                            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgzCBqWQahj_jcozRKAemp7qe8BRJqVtd9fnSA_qtE4MBNL0uNpnAOG1_-L7cF1IeQBxztZXvI8orSdQhEnwlqeFiTnOqrlKaPS-7fOfgn5XWMgVV3hjuM3FJT7D7mxx9z5Crhpf6yXm8JM75rDpAlg8_kCnAkvBhvNQMHuEX1o6nyNllLnDdFVYokhOLDi" alt="Stock Music & Video" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Stock Music & Video</h3>
+                            <p class="card-desc"> millions of royalty-free music tracks, sound effects, and high-quality HD video clips to enhance your projects.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card: Stickers & Emojis -->
+                    <div class="card fade-in-up">
+                        <div class="card-img-box">
+                            <!-- UPDATED: Official Static Asset -->
+                            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhryK9hk5Uu4Y3gIb7JRXH0HApMuVTYG8YrQTDM5DabtKDBNAAVCtcYvDNxZ2mW-CGv-B_Z8mkXS930mmiSfe--TUNfIzqvZc6TL8DXtG7F0rlGUd6NQLEFLg9NckhMRtcdX0aAqFB9Na3d3_UM9w1BSXanrz9KL9wsdgYe61kcNeT5eYDlkXNT14vEl-fe" alt="Stickers & Emojis" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Stickers & Emojis</h3>
+                            <p class="card-desc">Animate your videos with thousands of dynamic stickers. Includes emoji combinations and motion graphics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section-padding text-center fade-in-up">
+            <div class="container">
+                <h2 style="font-family: var(--font-head); font-size: 2.5rem; margin-bottom: 20px;">Ready to Create?</h2>
+                <p style="color: var(--text-gray); margin-bottom: 30px;">Join millions of creators and start editing today.</p>
+                <button class="btn-download" id="footerDownload">Download CapCut Now</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+            <p class="copyright">&copy; 2024 CapCut Video Editor. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Download Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h3 class="text-center" style="font-family: var(--font-head); font-size: 1.8rem; margin-bottom: 10px;">Select Device</h3>
+            <p class="text-center" style="color: var(--text-gray); font-size: 0.9rem;">Choose your brand to get the optimized version.</p>
+            
+            <div class="brand-grid">
+                <button class="brand-btn" onclick="handleRedirect(event)">Samsung</button>
+                <button class="brand-btn" onclick="handleRedirect(event)">Redmi</button>
+                <button class="brand-btn" onclick="handleRedirect(event)">Realme</button>
+                <button class="brand-btn" onclick="handleRedirect(event)">Vivo</button>
+                <button class="brand-btn" onclick="handleRedirect(event)">Motorola</button>
+                <button class="brand-btn" onclick="handleRedirect(event)">Ai+</button>
+                <button class="brand-btn" onclick="handleRedirect(event)" style="grid-column: span 2;">Others</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // --- REDIRECT LOGIC ---
+        const playStoreUrl = "https://cuty.io/b7o7Z8S";
+
+        function handleRedirect(e) {
+            createRipple(e);
+            setTimeout(() => {
+                window.location.href = playStoreUrl;
+            }, 400);
+        }
+
+        // --- MODAL LOGIC ---
+        const modal = document.getElementById('modal');
+        const triggers = [document.getElementById('mainDownload'), document.getElementById('navDownload'), document.getElementById('footerDownload')];
+        const closeBtn = document.getElementById('closeModal');
+
+        triggers.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                createRipple(e);
+                setTimeout(() => { modal.classList.add('active'); }, 200);
+            });
+        });
+
+        closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('active');
+        });
+
+        // --- RIPPLE EFFECT ---
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            const rect = button.getBoundingClientRect();
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - rect.left - radius}px`;
+            circle.style.top = `${event.clientY - rect.top - radius}px`;
+            circle.classList.add("ripple");
+
+            const ripple = button.getElementsByClassName("ripple")[0];
+            if (ripple) { ripple.remove(); }
+
+            button.appendChild(circle);
+        }
+
+        // --- SCROLL ANIMATION (INTERSECTION OBSERVER) ---
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // --- BACKGROUND PARTICLES ---
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.color = Math.random() > 0.5 ? 'rgba(0, 255, 157, 0.2)' : 'rgba(124, 58, 237, 0.2)';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                else if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                else if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 60; i++) particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
